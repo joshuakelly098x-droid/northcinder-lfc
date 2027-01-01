@@ -7,7 +7,7 @@ export interface RawLfcListing {
 
 export interface VerifiedLfcListing extends RawLfcListing {
   officialDomain: boolean;
-  memberPriceGbp: number;
+  estimatedMemberPriceGbp: number;
 }
 
 const OFFICIAL_HOST = "store.liverpoolfc.com";
@@ -34,12 +34,12 @@ export function normalizeAndRankLfcListings(
     .map((item) => ({
       ...item,
       officialDomain: true,
-      memberPriceGbp: Number(
+      estimatedMemberPriceGbp: Number(
         (item.priceGbp * (1 - MEMBER_DISCOUNT_RATE)).toFixed(2)
       ),
     }))
     .sort((a, b) => {
       if (a.inStock !== b.inStock) return a.inStock ? -1 : 1;
-      return a.memberPriceGbp - b.memberPriceGbp;
+      return a.estimatedMemberPriceGbp - b.estimatedMemberPriceGbp;
     });
 }

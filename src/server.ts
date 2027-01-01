@@ -5,7 +5,6 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import {
   normalizeAndRankLfcListings,
   type RawLfcListing,
@@ -35,7 +34,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     throw new Error(`Unknown tool: ${request.params.name}`);
   }
 
-  const fixturePath = resolve(process.cwd(), "fixtures/lfc-sample.json");
+  const fixturePath = new URL("../fixtures/lfc-sample.json", import.meta.url);
   const raw = await readFile(fixturePath, "utf8");
   const listings = JSON.parse(raw) as RawLfcListing[];
   const ranked = normalizeAndRankLfcListings(listings);

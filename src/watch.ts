@@ -1,12 +1,11 @@
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import {
   normalizeAndRankLfcListings,
   type RawLfcListing,
 } from "./adapters/liverpoolfc.js";
 
 async function main() {
-  const fixturePath = resolve(process.cwd(), "fixtures/lfc-sample.json");
+  const fixturePath = new URL("../fixtures/lfc-sample.json", import.meta.url);
   const raw = await readFile(fixturePath, "utf8");
   const listings = JSON.parse(raw) as RawLfcListing[];
   const ranked = normalizeAndRankLfcListings(listings);
